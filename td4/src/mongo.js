@@ -1,10 +1,11 @@
+
+import { MongoClient } from 'mongodb';
+
 process.loadEnvFile('.env');
 
 const DABASE_NAME = process.env.DABASE_NAME || 'M2WEB';
 const collection  = process.env.COLLECTION  || 'contacts';
 const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
-
-import { MongoClient } from 'mongodb';
 
 async function printAllContacts(collection) {
     const results = await collection.find().toArray();

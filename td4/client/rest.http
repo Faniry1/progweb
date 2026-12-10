@@ -1,2 +1,29 @@
 ### Default URL
 GET http://localhost:8080/
+
+#### Get all contacts
+GET http://localhost:8080/contacts
+
+### Get a contact by ID
+GET http://localhost:8080/contact/6b1aa0285df2b4a5b06ec1b2
+
+### Create a new contact
+POST http://localhost:8080/contacts
+Content-Type: application/json
+
+{
+  "name": "hoareau",
+  "age": 35
+}
+
+### Update a contact by ID
+PUT http://localhost:8080/contact/6b1aa798f9d3e1270fe45bb3
+Content-Type: application/json
+
+{
+  "name": "fandu",
+  "age": 20
+}
+
+### Delete a contact by ID
+DELETE http://localhost:8080/contacts/6b1aaa13b87f3cf07ca9de4f
