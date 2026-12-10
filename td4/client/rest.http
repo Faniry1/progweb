@@ -5,7 +5,7 @@ GET http://localhost:8080/
 GET http://localhost:8080/contacts
 
 ### Get a contact by ID
-GET http://localhost:8080/contact/6b1aa0285df2b4a5b06ec1b2
+GET http://localhost:8080/contact/6b1aa798f9d3e1270fe45bb3
 
 ### Create a new contact
 POST http://localhost:8080/contacts
@@ -21,8 +21,8 @@ PUT http://localhost:8080/contact/6b1aa798f9d3e1270fe45bb3
 Content-Type: application/json
 
 {
-  "name": "fandu",
-  "age": 20
+  "name": "hoareau",
+  "age": 6
 }
 
 ### Delete a contact by ID

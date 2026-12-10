@@ -82,12 +82,14 @@ try {
   app.put('/contact/:id', async function(req, res) {
     try {
       const updatedContact = req.body;
-      const result = await contactsCollection.updateOne(
+      const result = await contactsCollection.findOneAndUpdate(
         { _id: new ObjectId(req.params.id) },
-        { $set: updatedContact }
+        { $set: updatedContact },
+        { returnDocument: 'after' }
       );
-      if (result.matchedCount > 0) {
-        res.json({ message: 'Contact updated successfully' });
+
+      if (result) {
+        res.json({ message: 'Contact updated successfully', contact: result.value });
       } else {
         res.status(404).send('Contact not found');
       }
