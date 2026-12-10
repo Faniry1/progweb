@@ -66,15 +66,14 @@ router.get('/', function (req, res) {
     });
 });
 
-/**
- * @openapi
+/** * @openapi
  * /contacts:
  *   get:
- *     description: All contacts
+ *     description: Get all contacts requiring authentication
  *     responses:
  *       '200':
- *         description: Returns all the contacts
- */
+ *         description: Returns a list of all contacts requiring authentication
+ */ 
 router.get('/contacts',authenticateToken ,async (req, res) => {
     try {
         const contacts = await getAllContacts();
