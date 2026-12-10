@@ -99,7 +99,7 @@ router.get('/contacts',authenticateToken ,async (req, res) => {
  *       '200':
  *         description: Returns the contact with the specified ID
  */
-router.get('/contacts/:id', async (req, res) => {
+router.get('/contacts/:id', authenticateToken ,async (req, res) => {
     const { id } = req.params;
     try {
         const contact = await getContactById(id);
@@ -133,7 +133,7 @@ router.get('/contacts/:id', async (req, res) => {
  *       '201':
  *         description: Returns the added contact
  */ 
-router.post('/contacts', async (req, res) => {
+router.post('/contacts', authenticateToken ,async (req, res) => {
     const infos = req.body;
     try {
         const newContact = await addContact(infos);
@@ -173,7 +173,7 @@ router.post('/contacts', async (req, res) => {
  *       '200':
  *         description: Returns the updated contact
  */
-router.put('/contacts/:id', async (req, res) => {
+router.put('/contacts/:id', authenticateToken ,async (req, res) => {
     const { id } = req.params;
     const { name, age } = req.body;
     try {
@@ -203,7 +203,7 @@ router.put('/contacts/:id', async (req, res) => {
  *       '200':
  *         description: Returns a success message if the contact was removed successfully
  */
-router.delete('/contacts/:id', async (req, res) => {
+router.delete('/contacts/:id',authenticateToken , async (req, res) => {
     const { id } = req.params;
     try {
         const removedContact = await removeContact(id);

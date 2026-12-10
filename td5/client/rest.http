@@ -50,3 +50,6 @@ Content-Type: application/json
   "email": "admin",
   "mdp": "admin"
 }
+
+#### Get all contacts
+GET http://localhost:5000/api/contacts
