@@ -1,11 +1,16 @@
 import express from 'express';
+import morgan from 'morgan'; 
 
-const host = 'localhost';
-const port = 8080;
+process.loadEnvFile('.env');
+
+const host = process.env.HOST || 'localhost';
+const port = process.env.PORT || 3000;
 
 const app = express();
 
 app.set('view engine', 'ejs');
+
+app.use(morgan('combined'));  // Log HTTP requests
 
 app.get('/', function(req, res) {
     res.send('Hello !');
