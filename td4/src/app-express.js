@@ -14,6 +14,7 @@ const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
 const app = express();
 
 app.set('view engine', 'ejs');
+app.set('views', './src/views');
 app.use(morgan('combined'));  // Log HTTP requests
 app.use(express.json()); // Parse JSON request bodies
 

@@ -1,6 +1,9 @@
 ### Default URL
 GET http://localhost:8080/
 
+#### Get a user by ID
+GET http://localhost:8080/user/45
+
 #### Get all contacts
 GET http://localhost:8080/contacts
 
