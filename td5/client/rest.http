@@ -31,3 +31,22 @@ Content-Type: application/json
 
 #### Delete a contact
 DELETE http://localhost:5000/api/contacts/6b1ac671f9f723166c028bcc
+
+
+#### User Registration
+POST http://localhost:5000/api/register
+Content-Type: application/json
+
+{
+  "email": "admin",
+  "mdp": "admin"
+}
+
+#### User Login
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+  "email": "admin",
+  "mdp": "admin"
+}
