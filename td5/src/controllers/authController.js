@@ -1,6 +1,8 @@
 import User from '../models/userModel.js';
 import bcrypt from 'bcryptjs';
-import jsonwebtoken from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
+
+process.loadEnvFile();
 
 // Register a new user
 export async function registerUser(req, res) {
@@ -44,7 +46,7 @@ export async function loginUser(req, res) {
         }
 
         // Generate a JWT token
-        const token = jsonwebtoken.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
         res.status(200).json({ success: true, message: "Login successful", token });
     } catch (err) {
