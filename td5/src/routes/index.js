@@ -70,9 +70,26 @@ router.get('/', function (req, res) {
  * /contacts:
  *   get:
  *     description: Get all contacts requiring authentication
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       '200':
  *         description: Returns a list of all contacts requiring authentication
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   _id:
+ *                     type: string
+ *                   name:
+ *                     type: string
+ *                   age:
+ *                     type: number
+ *                   __v:
+ *                     type: integer
  */ 
 router.get('/contacts',authenticateToken ,async (req, res) => {
     try {
@@ -88,6 +105,8 @@ router.get('/contacts',authenticateToken ,async (req, res) => {
  * /contacts/{id}:
  *   get:
  *     description: Get contact by Id
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - name: id
  *         in: path
@@ -118,6 +137,8 @@ router.get('/contacts/:id', authenticateToken ,async (req, res) => {
  * /contacts:
  *   post:
  *     description: Add a new contact
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -151,6 +172,8 @@ router.post('/contacts', authenticateToken ,async (req, res) => {
  * /contacts/{id}:
  *   put:
  *     description: Update an existing contact
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - name: id
  *         in: path
@@ -192,6 +215,8 @@ router.put('/contacts/:id', authenticateToken ,async (req, res) => {
  * /contacts/{id}:
  *   delete:
  *     description: Remove an existing contact
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - name: id
  *         in: path

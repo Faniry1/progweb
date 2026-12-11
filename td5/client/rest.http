@@ -53,3 +53,7 @@ Content-Type: application/json
 
 #### Get all contacts
 GET http://localhost:5000/api/contacts
+
+#### Get all contacts with Bearer Token
+GET http://localhost:5000/api/contacts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMWFkNGM4NzdjMDQ5ODBjZDk1NmFmOCIsImlhdCI6MTc5NjkyMTk1OCwiZXhwIjoxNzk2OTI1NTU4fQ.Zqtg9xRsQhlNZKMet9mX2Jxi9On1udRas-WJ31rZteU
