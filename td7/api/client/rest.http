@@ -1,8 +1,8 @@
 ###
-GET http://localhost:3000/contacts
+GET http://localhost:80/api/contacts
 
 ###
-POST http://localhost:3000/contact
+POST http://localhost:80/contact
 Content-Type: application/json
 
 {
